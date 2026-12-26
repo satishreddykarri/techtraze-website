@@ -81,7 +81,7 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:66px}
     <div>
       <p class="kick">@techtraze on Instagram</p>
       <h1>Let's trace how tech really works.</h1>
-      <p class="lede">Short reels and carousels that break down backend, system design and everyday tech, traced through the apps you already use.</p>
+      <p class="lede">A new reel every day, a weekly carousel, plus your questions and tech updates on weekends. All traced through the apps you already use.</p>
       <div class="cta">
         <a class="btn main" href="https://www.instagram.com/techtraze/">Follow on Instagram</a>
         <a class="btn" href="#reels">See the reels</a>
@@ -176,7 +176,7 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:66px}
 </style>
 <section class="band" id="next">
   <div class="wrap">
-    <p class="kick">Teased in Day 0</p>
+    <p class="kick">Next up</p>
     <h2>Coming up next</h2>
     <p class="lede">Real system design, traced through apps you use every day. Tap a card to flip it.</p>
     <div class="flips" id="flips"></div>
@@ -244,9 +244,20 @@ footer strong{color:var(--ink);font-family:Sora,sans-serif}
   const posts = [
     {date:"2026-12-19", day:0, title:"Day 0 of TechTraze", format:"Reel",
      summary:"Kick-off for the 60-day System Design series, explained with real examples from apps you already use.",
-     url:"https://www.instagram.com/techtraze/reel/DhIksP3ziq3/"}
+     url:"https://www.instagram.com/techtraze/reel/DhIksP3ziq3/"},
+    {date:"2026-12-20", day:1, title:"What is a server?", format:"Reel", summary:"Your Instagram feed doesn't live on your phone. So where does it live? Clients and servers, simply.", url:""},
+    {date:"2026-12-21", day:2, title:"The 3 parts of every app", format:"Reel", summary:"Frontend, backend and database, and what system design actually means.", url:""},
+    {date:"2026-12-22", day:3, title:"How the internet works", format:"Reel", summary:"Packets, IP addresses, routers and undersea cables.", url:""},
+    {date:"2026-12-23", day:4, title:"What is DNS?", format:"Reel", summary:"Computers only understand numbers, so who turns names into numbers?", url:""},
+    {date:"2026-12-24", day:5, title:"How a DNS lookup works", format:"Reel", summary:"The four computers your phone asks to open one website.", url:""},
+    {date:"2026-12-25", day:6, title:"HTTP: request and response", format:"Reel", summary:"Your phone has the address. What does it say when it arrives?", url:""}
   ];
   const upcoming = [
+    {k:"Day 7 \u00b7 HTTP", t:"GET, POST, PUT and DELETE: the four kinds of requests", b:"You open your feed, share a photo, edit your bio and delete a post. How does the server know which one you want?",
+     steps:["GET asks to read something","POST sends something new","PUT changes what exists","DELETE removes it"]},
+    {k:"Day 8 \u00b7 HTTP", t:"Status codes: what 200, 404 and 500 mean", b:"You've seen 404. But do you know what the first 4 means?",
+     steps:["2xx means it worked","4xx means the request had a problem","5xx means the server had a problem"]},
+    {k:"Saturday question", t:"Is your phone listening to you?", b:"You talk about a shirt, then the shirt ad shows up. A follower asked, so we look into it.", steps:[]},
     {k:"Payments", t:"Why a UPI payment doesn't go through twice", b:"Your phone retries when the network drops. The bank must not charge you twice.",
      steps:["Each payment gets a unique idempotency key","Retries reuse the same key","The server returns the first result instead of paying again"]},
     {k:"Real-time", t:"How Swiggy tracks your order live", b:"The rider's phone keeps sending its location, and your app updates without a refresh.",
@@ -255,10 +266,10 @@ footer strong{color:var(--ink);font-family:Sora,sans-serif}
      steps:["Sender's message is stored in a queue","Your phone reconnects and pulls pending messages","Delivery and read receipts flow back as the ticks"]}
   ];
   const TOTAL = 60;
-  const rhythm = [["Mon","Reel"],["Tue","Carousel"],["Wed","Carousel"],["Thu","Carousel"],["Fri","Reel"],["Sat","Reel"],["Sun","Reel"]];
+  const rhythm = [["Mon","Daily reel"],["Tue","Daily reel"],["Wed","Reel + carousel"],["Thu","Daily reel"],["Fri","Daily reel"],["Sat","Reel + your questions"],["Sun","Reel + tech updates"]];
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const safeUrl = u => /^https:\/\//.test(u) ? u : "#";
+  const safeUrl = u => /^https:\/\//.test(u) ? u : "https://www.instagram.com/techtraze/";
   const fmtDate = d => { const [y,m,dd] = d.split("-").map(Number); return new Date(y, m-1, dd).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}); };
   const sorted = [...posts].sort((a,b) => b.date.localeCompare(a.date) || (b.day ?? -1) - (a.day ?? -1));
   const days = new Set(posts.filter(p => p.day != null).map(p => p.day));
@@ -312,7 +323,7 @@ footer strong{color:var(--ink);font-family:Sora,sans-serif}
   const flips = document.getElementById("flips");
   flips.innerHTML = upcoming.map(u => `<button class="flip" type="button" aria-pressed="false"><div class="in">
     <div class="f"><span class="k">${esc(u.k)}</span><h3>${esc(u.t)}</h3><span class="tap">Tap to see how it works</span></div>
-    <div class="b"><h3>${esc(u.t)}</h3><p>${esc(u.b)}</p><ol>${u.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol></div>
+    <div class="b"><h3>${esc(u.t)}</h3><p>${esc(u.b)}</p>${u.steps.length ? `<ol>${u.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>` : ""}</div>
   </div></button>`).join("");
   flips.querySelectorAll(".flip").forEach(f => f.addEventListener("click", () => f.setAttribute("aria-pressed", f.getAttribute("aria-pressed") === "true" ? "false" : "true")));
 
@@ -336,7 +347,7 @@ footer strong{color:var(--ink);font-family:Sora,sans-serif}
   q.addEventListener("input", draw);
   draw();
   addEventListener("claude:export", e => e.detail.setRows("#logTable", sorted.map(p => ({Date: p.date, Day: p.day ?? "", Post: p.title, Summary: p.summary, Format: p.format, Link: p.url}))));
-  document.getElementById("week").innerHTML = rhythm.map(([d, f]) => `<div class="${f === "Reel" ? "r" : ""}"><b>${d}</b><span>${f}</span></div>`).join("");
+  document.getElementById("week").innerHTML = rhythm.map(([d, f]) => `<div class="r"><b>${d}</b><span>${f}</span></div>`).join("");
 }
 </script>
 
