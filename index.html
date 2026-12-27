@@ -250,14 +250,20 @@ footer strong{color:var(--ink);font-family:Sora,sans-serif}
     {date:"2026-12-22", day:3, title:"How the internet works", format:"Reel", summary:"Packets, IP addresses, routers and undersea cables.", url:""},
     {date:"2026-12-23", day:4, title:"What is DNS?", format:"Reel", summary:"Computers only understand numbers, so who turns names into numbers?", url:""},
     {date:"2026-12-24", day:5, title:"How a DNS lookup works", format:"Reel", summary:"The four computers your phone asks to open one website.", url:""},
-    {date:"2026-12-25", day:6, title:"HTTP: request and response", format:"Reel", summary:"Your phone has the address. What does it say when it arrives?", url:""}
+    {date:"2026-12-25", day:6, title:"HTTP: request and response", format:"Reel", summary:"Your phone has the address. What does it say when it arrives?", url:""},
+    {date:"2026-12-26", day:7, title:"GET, POST, PUT and DELETE", format:"Reel", summary:"The four kinds of requests: how the server knows whether you want to read, share, edit or delete.", url:""},
+    {date:"2026-12-26", title:"Is your phone listening to you?", format:"Reel", summary:"You talk about a shirt and the shirt ad shows up. A follower asked, so we looked into it.", url:""}
   ];
   const upcoming = [
-    {k:"Day 7 \u00b7 HTTP", t:"GET, POST, PUT and DELETE: the four kinds of requests", b:"You open your feed, share a photo, edit your bio and delete a post. How does the server know which one you want?",
-     steps:["GET asks to read something","POST sends something new","PUT changes what exists","DELETE removes it"]},
     {k:"Day 8 \u00b7 HTTP", t:"Status codes: what 200, 404 and 500 mean", b:"You've seen 404. But do you know what the first 4 means?",
      steps:["2xx means it worked","4xx means the request had a problem","5xx means the server had a problem"]},
-    {k:"Saturday question", t:"Is your phone listening to you?", b:"You talk about a shirt, then the shirt ad shows up. A follower asked, so we look into it.", steps:[]},
+    {k:"Day 9 \u00b7 APIs", t:"What is an API?", b:"Most apps you use are asking another computer for things. How?",
+     steps:["An API is the menu of what you may ask for","The app sends a request from that menu","The server answers with exactly that data"]},
+    {k:"Day 10 \u00b7 APIs", t:"REST in plain words", b:"Why do app links look like /users/42?",
+     steps:["Every thing has its own address","The method says what to do with it"]},
+    {k:"Day 11 \u00b7 Infrastructure", t:"What is the cloud?", b:"The cloud isn't in the sky. It's a building full of computers.",
+     steps:["Data centres hold rows of servers","You rent space instead of buying machines"]},
+    {k:"Day 12 \u00b7 Databases", t:"What is a database?", b:"Why can't Swiggy just save orders in an Excel file?", steps:[]},
     {k:"Payments", t:"Why a UPI payment doesn't go through twice", b:"Your phone retries when the network drops. The bank must not charge you twice.",
      steps:["Each payment gets a unique idempotency key","Retries reuse the same key","The server returns the first result instead of paying again"]},
     {k:"Real-time", t:"How Swiggy tracks your order live", b:"The rider's phone keeps sending its location, and your app updates without a refresh.",
