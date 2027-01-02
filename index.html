@@ -257,20 +257,15 @@ footer strong{color:var(--ink);font-family:Sora,sans-serif}
     {date:"2026-12-29", day:10, title:"REST in plain words", format:"Reel", summary:"Why app links look like /users/user-1: every thing has its own address, and the method says what to do with it.", url:""},
     {date:"2026-12-30", day:11, title:"What is the cloud?", format:"Reel", summary:"The cloud isn't in the sky. It's rented servers in data centres, and where your photos really live.", url:""},
     {date:"2026-12-31", day:12, title:"What is a database?", format:"Reel", summary:"Why an app can't just keep everything in an Excel file, and what a database does instead.", url:""},
+    {date:"2027-01-01", day:13, title:"SQL vs NoSQL in plain words", format:"Reel", summary:"Think of an app like Instagram. Tables or documents, and how apps pick where to keep data.", url:""},
     {date:"2026-12-26", title:"Is your phone listening to you?", format:"Reel", summary:"You talk about a shirt and the shirt ad shows up. A follower asked, so we looked into it.", url:""}
   ];
   const upcoming = [
-    {k:"Day 13 \u00b7 Databases", t:"SQL vs NoSQL in plain words", b:"Tables or documents? How apps pick where to keep data.", steps:[]},
     {k:"Data \u00b7 Extra (Sat 2 Jan)", t:"Incremental load", b:"Your app has ten crore rows. Why reload all of them every night?", steps:[]},
     {k:"Day 14 \u00b7 Security", t:"HTTPS: the padlock", b:"Your password crosses a dozen computers. Why can't they read it?", steps:[]},
-    {k:"Day 15 \u00b7 Security", t:"Cookies and sessions", b:"You logged in once. How does the app remember you for weeks?", steps:[]},
-    {k:"Day 16 \u00b7 Security", t:"Tokens: the wristband", b:"Apps don't ask your password every tap. They check this instead.", steps:[]},
-    {k:"Payments", t:"Why a UPI payment doesn't go through twice", b:"Your phone retries when the network drops. The bank must not charge you twice.",
-     steps:["Each payment gets a unique idempotency key","Retries reuse the same key","The server returns the first result instead of paying again"]},
-    {k:"Real-time", t:"How Swiggy tracks your order live", b:"The rider's phone keeps sending its location, and your app updates without a refresh.",
-     steps:["Rider app sends GPS pings every few seconds","A pub/sub channel fans them out per order","Your app holds an open connection and redraws the map"]},
-    {k:"Messaging", t:"How WhatsApp delivers when you're offline", b:"Messages wait on the server until your phone comes back.",
-     steps:["Sender's message is stored in a queue","Your phone reconnects and pulls pending messages","Delivery and read receipts flow back as the ticks"]}
+    {k:"Day 15 \u00b7 Security", t:"Cookies and sessions", b:"You logged in to Instagram's website once. Why doesn't it ask again?", steps:[]},
+    {k:"Day 16 \u00b7 Security", t:"Tokens: the wristband", b:"Imagine your bank app runs on fifty servers. How do they all know it's you?", steps:[]},
+    {k:"Day 17 \u00b7 The journey", t:"From a tap to your screen", b:"You tap Order once. Eight steps happen before the screen changes.", steps:[]}
   ];
   const TOTAL = 60;
   const rhythm = [["Mon","Daily reel"],["Tue","Daily reel"],["Wed","Daily reel"],["Thu","Daily reel"],["Fri","Daily reel"],["Sat","Reel + your questions"],["Sun","Reel + tech carousel"]];
